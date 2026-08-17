@@ -100,12 +100,10 @@ export default function BookingPage() {
 
       <div className="booking-container">
 
-        {/* BACK */}
         <a href="/" className="booking-back">
           ← Back to NIRT
         </a>
 
-        {/* HEADER */}
         <div className="booking-header">
 
           <p className="section-label green-label">
@@ -123,7 +121,6 @@ export default function BookingPage() {
 
         </div>
 
-        {/* FORM */}
         <form
           onSubmit={handleSubmit}
           className="booking-form"
@@ -131,7 +128,6 @@ export default function BookingPage() {
 
           <div className="booking-grid">
 
-            {/* NAME */}
             <div className="booking-field">
               <label htmlFor="name">
                 Full name
@@ -148,7 +144,6 @@ export default function BookingPage() {
               />
             </div>
 
-            {/* EMAIL */}
             <div className="booking-field">
               <label htmlFor="email">
                 Email address
@@ -165,7 +160,6 @@ export default function BookingPage() {
               />
             </div>
 
-            {/* PHONE */}
             <div className="booking-field">
               <label htmlFor="phone">
                 Phone / WhatsApp
@@ -182,7 +176,6 @@ export default function BookingPage() {
               />
             </div>
 
-            {/* SERVICE */}
             <div className="booking-field">
               <label htmlFor="service">
                 What can we help you with?
@@ -210,14 +203,9 @@ export default function BookingPage() {
                 <option value="Corporate Wellness">
                   Corporate Wellness
                 </option>
-
-                <option value="Online Consultation">
-                  Online Consultation
-                </option>
               </select>
             </div>
 
-            {/* DATE */}
             <div className="booking-field">
               <label htmlFor="date">
                 Preferred date
@@ -233,7 +221,6 @@ export default function BookingPage() {
               />
             </div>
 
-            {/* TIME */}
             <div className="booking-field">
               <label htmlFor="time">
                 Preferred time
@@ -251,7 +238,6 @@ export default function BookingPage() {
 
           </div>
 
-          {/* MESSAGE */}
           <div className="booking-field">
             <label htmlFor="message">
               Tell us a little about your goals
@@ -267,14 +253,12 @@ export default function BookingPage() {
             />
           </div>
 
-          {/* ERROR */}
           {error && (
             <div className="booking-error">
               {error}
             </div>
           )}
 
-          {/* SUBMIT */}
           <button
             type="submit"
             className="booking-submit"

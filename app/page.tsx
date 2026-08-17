@@ -14,15 +14,10 @@ export default function Home() {
 
       <main>
         <Hero />
-
         <About />
-
         <Services />
-
         <Testimonials />
-
         <FAQ />
-
         <Contact />
       </main>
 

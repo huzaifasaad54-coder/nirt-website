@@ -14,7 +14,7 @@ export default function Consultation() {
     <main className="booking-page">
       <section className="booking-hero">
         <div className="booking-intro">
-          <span className="section-label">NIRT • ONLINE CONSULTATION</span>
+          
 
           <h1>
             Start your journey

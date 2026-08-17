@@ -1,23 +1,29 @@
+import Link from "next/link";
+
 export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
 
-        <a href="/" className="logo-text">
+        <Link href="/" className="logo-text">
           NIRT
-        </a>
+        </Link>
 
         <nav className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#testimonials">Testimonials</a>
-          <a href="#contact">Contact</a>
+          <Link href="/">Home</Link>
+
+          <Link href="/#about">About</Link>
+
+          <Link href="/#services">Services</Link>
+
+          <Link href="/#testimonials">Testimonials</Link>
+
+          <Link href="/#contact">Contact</Link>
         </nav>
 
-        <a href="/booking" className="nav-button">
+        <Link href="/booking" className="nav-button">
           Book a Consultation
-        </a>
+        </Link>
 
       </div>
     </header>

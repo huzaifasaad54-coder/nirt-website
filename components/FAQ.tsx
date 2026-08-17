@@ -1,6 +1,6 @@
 export default function FAQ() {
   const questions = [
-    "Do you provide online consultations?",
+    
     "What happens during a consultation?",
     "Are personalised meal plans included?",
     "Do you work with international clients?",

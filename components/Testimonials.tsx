@@ -1,56 +1,95 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
+
+type Review = {
+  id: string;
+  name: string;
+  review: string;
+  rating: number;
+};
+
 export default function Testimonials() {
-  const testimonials = [
-    {
-      text: "The guidance was practical and easy to follow. I finally feel like I have a sustainable approach to nutrition.",
-      name: "Client",
-    },
-    {
-      text: "The personalised support made a huge difference to how I understand my food and health goals.",
-      name: "Client",
-    },
-    {
-      text: "Professional, supportive, and focused on realistic changes that fit my lifestyle.",
-      name: "Client",
-    },
-  ];
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  async function loadReviews() {
+    const { data, error } = await supabase
+      .from("reviews")
+      .select("id, name, review, rating")
+      .eq("approved", true)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error loading reviews:", error);
+      setLoading(false);
+      return;
+    }
+
+    setReviews(data || []);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    loadReviews();
+  }, []);
 
   return (
     <section id="testimonials" className="section testimonials-section">
-
       <div className="section-inner">
 
-        <p className="section-label green-label">
-          CLIENT EXPERIENCES
+        <p className="section-label">
+          TESTIMONIALS
         </p>
 
         <h2 className="section-title">
-          Trusted guidance. Personalised care.
+          Real experiences from our clients.
         </h2>
 
-        <div className="testimonial-grid">
+        <p className="section-text">
+          Genuine feedback from people who have worked with NIRT.
+        </p>
 
-          {testimonials.map((testimonial, index) => (
-            <div className="testimonial-card" key={index}>
+        {loading ? (
+          <p className="section-text">
+            Loading reviews...
+          </p>
+        ) : reviews.length > 0 ? (
+          <div className="testimonials-grid">
+            {reviews.map((item) => (
+              <div
+                key={item.id}
+                className="testimonial-card"
+              >
+                <div className="testimonial-rating">
+                  {"★".repeat(item.rating)}
+                  {"☆".repeat(5 - item.rating)}
+                </div>
 
-              <div className="quote-mark">
-                “
+                <p className="testimonial-review">
+                  "{item.review}"
+                </p>
+
+                <p className="testimonial-name">
+                  {item.name}
+                </p>
               </div>
+            ))}
+          </div>
+        ) : (
+          <div className="testimonial-placeholder">
+            <h3>
+              Client testimonials coming soon.
+            </h3>
 
-              <p>
-                {testimonial.text}
-              </p>
-
-              <strong>
-                {testimonial.name}
-              </strong>
-
-            </div>
-          ))}
-
-        </div>
+            <p>
+              Genuine feedback from our clients will appear here.
+            </p>
+          </div>
+        )}
 
       </div>
-
     </section>
   );
 }

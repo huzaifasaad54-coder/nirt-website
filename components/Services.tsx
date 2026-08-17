@@ -3,28 +3,22 @@ export default function Services() {
     {
       number: "01",
       title: "Weight Gain",
-      text: "Personalised nutrition guidance to support healthy and sustainable weight gain based on your individual needs.",
+      text: "Personalised nutrition plans designed to support healthy weight gain through balanced meals, nourishing foods, and sustainable eating habits tailored to your individual needs.",
     },
     {
       number: "02",
       title: "Weight Loss",
-      text: "Practical nutrition strategies focused on sustainable lifestyle changes and your personal health goals.",
+      text: "Thoughtfully tailored nutrition strategies to help you achieve a healthier weight while maintaining energy, nourishment, and long-term well-being.",
     },
     {
       number: "03",
       title: "Corporate Wellness",
-      text: "Nutrition education, wellness programmes, and practical guidance designed for organisations and teams.",
-    },
-    {
-      number: "04",
-      title: "Online Consultation",
-      text: "Professional personalised nutrition consultations from wherever you are.",
+      text: "Support a healthier, more productive workplace with personalised nutrition and wellness programs designed for you. We provide nutrition strategies that promote better health, energy, and overall well-being.",
     },
   ];
 
   return (
     <section id="services" className="section services-section">
-
       <div className="section-inner">
 
         <p className="section-label green-label">
@@ -47,7 +41,6 @@ export default function Services() {
               className="service-card"
               key={service.number}
             >
-
               <span className="service-number">
                 {service.number}
               </span>
@@ -66,14 +59,12 @@ export default function Services() {
               >
                 Book a consultation →
               </a>
-
             </div>
           ))}
 
         </div>
 
       </div>
-
     </section>
   );
 }
